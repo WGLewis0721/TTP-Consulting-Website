@@ -1,0 +1,52 @@
+name: Build and deploy GitHub Pages demo preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: ttp-pages-preview
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:content
+      - run: npm run test:content
+      - run: node --test deploy/godaddy/booking.test.mjs deploy/cloudflare/staging.test.mjs
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Build demo at GitHub Pages project path
+        env:
+          TTP_PREVIEW_BASE: /TTP-Consulting-Website/
+          TTP_ENABLE_INDEXING: 'false'
+        run: |
+          npm run build
+          touch dist/.nojekyll
+          grep -q 'noindex, nofollow' dist/index.html
+          grep -q '/TTP-Consulting-Website/images/' dist/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish demo preview
+        id: deployment
+        uses: actions/deploy-pages@v4

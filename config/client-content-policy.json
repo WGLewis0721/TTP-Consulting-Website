@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "files": {
+    "src/content/home.json": {
+      "headline": "text",
+      "tagline": "text",
+      "problem": "text",
+      "eyebrow": "text",
+      "founderEyebrow": "text",
+      "founderHeading": "text",
+      "founderLink": "text",
+      "processEyebrow": "text",
+      "processHeading": "text",
+      "process": "textPairs:3",
+      "closingTitle": "text"
+    },
+    "src/content/about.json": {
+      "bio": "textList",
+      "quote": "text",
+      "title": "text",
+      "strengths": "textPairs:5",
+      "approach": "textPairs:3"
+    },
+    "src/content/services.json": {
+      "descriptions": "serviceDescriptions"
+    },
+    "src/content/business.json": {
+      "email": "email",
+      "phone": "phone",
+      "contactNote": "optionalText"
+    },
+    "src/content/images.json": {
+      "hero": "imageRecord",
+      "planning": "imageRecord",
+      "meeting": "imageRecord",
+      "headshot": "imageRecord"
+    }
+  },
+  "serviceIds": [
+    "projects",
+    "strategy",
+    "government",
+    "events",
+    "operations",
+    "technical"
+  ],
+  "imagePrefix": "/images/client-editable/",
+  "baselineImages": [
+    "/images/desk-branded-mug.webp",
+    "/images/strategic-planning.webp",
+    "/images/meeting-space.webp",
+    "/images/brittany-lee.webp"
+  ],
+  "maxImageBytes": 5000000
+}

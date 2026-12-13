@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "src": "/images/desk-branded-mug.webp",
+    "width": 688,
+    "height": 378,
+    "alt": "A plum mug with the TTP monogram beside books and a laptop"
+  },
+  "planning": {
+    "src": "/images/strategic-planning.webp",
+    "width": 1024,
+    "height": 683,
+    "alt": "Colleagues arranging planning cards and taking notes around a table"
+  },
+  "meeting": {
+    "src": "/images/meeting-space.webp",
+    "width": 1024,
+    "height": 688,
+    "alt": "Sunlit meeting table with navy chairs"
+  },
+  "headshot": {
+    "src": "/images/brittany-lee.webp",
+    "width": 914,
+    "height": 1106,
+    "alt": "Brittany Lee"
+  }
+}

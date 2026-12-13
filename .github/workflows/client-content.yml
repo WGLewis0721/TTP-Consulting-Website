@@ -1,0 +1,53 @@
+name: TTP client content and browser checks
+on:
+  pull_request:
+    branches: [staging]
+permissions:
+  contents: read
+jobs:
+  content-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate against policy from protected base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git show "$BASE:scripts/validate-client-content.mjs" > "$RUNNER_TEMP/ttp-validate.mjs"
+          git show "$BASE:config/client-content-policy.json" > "$RUNNER_TEMP/ttp-policy.json"
+          node "$RUNNER_TEMP/ttp-validate.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/ttp-policy.json" "$BASE" "$HEAD"
+  build-browser-and-booking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:content
+      - run: npm run build
+      - run: node scripts/check-content-build.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: node --test deploy/godaddy/booking.test.mjs
+      - run: node --test tests/client-content.test.mjs
+      - run: node --test deploy/cloudflare/staging.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure-evidence
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore

@@ -1,0 +1,30 @@
+{
+  "name": "ttp-consulting",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build --ssr src/static-entry.tsx --outDir .static-render --emptyOutDir && vite build && node scripts/prepare-site.mjs",
+    "package:godaddy": "npm run build && pwsh -NoProfile -File scripts/package-godaddy.ps1",
+    "preview": "vite preview --host localhost",
+    "test": "playwright test",
+    "validate:content": "node scripts/validate-client-content.mjs",
+    "test:content": "node --test tests/client-content.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5",
+    "@fontsource-variable/playfair-display": "^5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4",
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^22",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1"
+  }
+}
