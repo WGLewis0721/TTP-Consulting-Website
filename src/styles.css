@@ -42,20 +42,6 @@ svg{width:1.35rem;height:1.35rem;flex:none}
 .text-link{display:inline-flex;align-items:center;min-height:44px;gap:.5rem;color:var(--plum);font-weight:750;text-underline-offset:4px}
 .text-link:hover{color:var(--navy)}
 .workspace-photo{width:100%;object-fit:cover}
-.pathway{margin-top:1.1rem;position:relative;width:100%;max-width:510px;height:104px;color:#f2c477}
-.pathway-art{width:100%;height:100%;overflow:visible}
-.pathway-art path{fill:none;stroke:currentColor;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.pathway-art circle{fill:currentColor}
-.path-track{opacity:.24}
-.path-draw{stroke-dasharray:1;animation:draw 2s ease-out both}
-.path-tip{stroke-linecap:round;stroke-linejoin:round;animation:reveal .3s 1.5s both}
-.pathway ol{position:absolute;inset:0;list-style:none;margin:0;padding:0;pointer-events:none}
-.pathway li{position:absolute;transform:translateX(-50%);font-size:.86rem;font-weight:700}
-.pathway li:nth-child(1){left:10.4%;top:50%}
-.pathway li:nth-child(2){left:44%;top:28%}
-.pathway li:nth-child(3){left:80.6%;top:58%}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes reveal{from{opacity:0}to{opacity:1}}
 .eyebrow{display:block;margin-bottom:.85rem;color:var(--plum);font-weight:750;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase}
 .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .service-card{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--line);border-top:2px solid #d9b36d;padding:clamp(1rem,2vw,1.6rem);scroll-margin-top:1rem}
@@ -103,8 +89,6 @@ svg{width:1.35rem;height:1.35rem;flex:none}
   .nav.open{display:flex;flex-direction:column}
   .nav-book{margin-top:.5rem}
   .process,.biography{grid-template-columns:minmax(0,1fr)}
-  .pathway{height:88px}
-  .pathway li{font-size:.78rem}
   .closing-inner{align-items:flex-start;flex-direction:column}
   .footer-inner{gap:.6rem 1rem}
   .footer p{width:100%}

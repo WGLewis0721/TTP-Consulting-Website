@@ -84,17 +84,6 @@ export function ServicesGrid() {
     <span className="service-icon"><Icon name={serviceMarks[index]}/></span><div><h3>{service.name}</h3><p>{service.scope}</p></div>
   </article>)}</div>;
 }
-export function Pathway() {
-  return <div className="pathway">
-    <svg aria-hidden="true" viewBox="0 0 510 112" preserveAspectRatio="none" className="pathway-art">
-      <path className="path-track" d="M0 42H53C111 42 136 18 225 18S344 51 411 51H442Q491 51 491 103"/>
-      <path className="path-draw" pathLength="1" d="M0 42H53C111 42 136 18 225 18S344 51 411 51H442Q491 51 491 103"/>
-      <path className="path-tip" d="m484 96 7 8 7-8"/>
-      <circle cx="53" cy="42" r="4"/><circle cx="225" cy="18" r="4"/><circle cx="411" cy="51" r="4"/>
-    </svg>
-    <ol aria-label="The TTP process"><li>Vision</li><li>Strategy</li><li>Execution</li></ol>
-  </div>;
-}
 export function Workspace({priority=false}:{priority?:boolean}) {
   const {hero}=site.images;
   return <img className="workspace-photo" src={sitePath(hero.src)} alt={hero.alt} width={hero.width} height={hero.height} fetchPriority={priority?'high':'auto'} />;

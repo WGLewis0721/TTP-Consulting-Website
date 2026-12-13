@@ -28,7 +28,7 @@ a.button.primary:hover{background:#edb64f}
 .concept-hero p{margin-top:.9rem;max-width:49ch;color:var(--muted)}
 .concept-hero .hero-statement{font-weight:750;color:var(--navy)}
 .concept-hero .hero-intro{margin-top:.35rem}
-.detail-hero .button{margin-top:1.15rem}
+.concept-hero .hero-copy>.button{margin-top:1.15rem}
 .concept-media{
   position:absolute;inset:0 0 0 auto;width:52%;overflow:hidden;background:var(--gold);isolation:isolate;
   clip-path:url(#hero-photo-edge);
@@ -44,14 +44,6 @@ a.button.primary:hover{background:#edb64f}
 }
 .hero.concept-hero::after{right:auto;left:-18px;bottom:-55px;rotate:14deg;border-radius:0 100% 0 0}
 .concept-hero :focus-visible{outline-color:var(--plum)}
-.hero-journey{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:.55rem;margin-top:.65rem}
-.hero-action{display:flex;flex:none}
-.concept-hero .pathway{margin:0;width:clamp(150px,20vw,258px);height:65px;color:var(--label-gold)}
-.concept-hero .pathway-art{transform:scaleX(-1);color:#a66c15}
-.concept-hero .pathway li{font-size:clamp(.62rem,.95vw,.78rem)}
-.concept-hero .pathway li:nth-child(1){left:89.6%;top:48%}
-.concept-hero .pathway li:nth-child(2){left:56%;top:25%}
-.concept-hero .pathway li:nth-child(3){left:19.4%;top:57%}
 .service-rail,.strengths{background:var(--navy);color:white;position:relative;border-top:1px solid #e1ba7666}
 .service-rail::after,.strengths::after,.footer-feature::after{
   content:'';position:absolute;inset:0 0 0 auto;width:clamp(76px,12vw,170px);pointer-events:none;
@@ -133,7 +125,6 @@ a.button.primary:hover{background:#edb64f}
   .header-curve::before,.header-curve::after{scale:.7;transform-origin:top left}
   .concept-hero .hero-copy{width:47%;margin-left:0}
   .concept-media{width:49%}
-  .concept-hero .pathway{width:clamp(132px,18vw,185px)}
   .founder-outcomes{gap:.55rem}
   .founder-outcomes li{display:block}
   .service-directory .service-card p{font-size:.9rem}
@@ -151,9 +142,6 @@ a.button.primary:hover{background:#edb64f}
   .concept-hero .hero-copy{width:100%;max-width:100%;padding:0 0 1.2rem}
   .concept-hero h1{font-size:clamp(2.3rem,8vw,3.45rem);text-wrap:pretty}
   .concept-hero .hero-inner h1{max-width:17ch}
-  .concept-hero .hero-journey{flex-direction:column;align-items:flex-start;gap:.25rem;margin-top:.65rem}
-  .concept-hero .pathway{width:min(78%,290px);height:54px}
-  .concept-hero .pathway li{font-size:.7rem}
   .concept-media{position:relative;width:calc(100% + 2.5rem);height:clamp(175px,42vw,260px);margin-inline:-1.25rem;clip-path:ellipse(112% 192% at 110% 155%)}
   .hero-clip-defs{position:absolute;width:0;height:0;pointer-events:none}
 .concept-media img{clip-path:ellipse(111% 190% at 110% 155%);object-position:center 53%}
