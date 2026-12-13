@@ -1,6 +1,6 @@
 import { pagePath, sitePath } from './paths';
 import { lazy, Suspense } from 'react';
-import { BookingLink, Closing, Footer, Header, Icon, Pathway, Portrait, ServiceRail, ServicesGrid, CurvedWorkspace } from './components';
+import { BookingLink, Closing, Footer, Header, Icon, Portrait, ServiceRail, ServicesGrid, CurvedWorkspace } from './components';
 import { founder, site, home, founderStrengths, founderApproach } from './content/site';
 const Consultation = lazy(() => import('./consultation').then(module => ({ default: module.Consultation })));
 
@@ -12,7 +12,7 @@ function Home() {
         <h1>{site.headline}</h1>
         <p className="hero-statement">{site.tagline}</p>
         <p className="hero-intro">{site.problem}</p>
-        <div className="hero-journey"><Pathway/><div className="hero-action"><BookingLink/></div></div>
+        <BookingLink/>
       </div>
       <CurvedWorkspace/>
     </div></section>

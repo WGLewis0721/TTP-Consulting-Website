@@ -35,6 +35,10 @@ for(const width of [390,768,1024,1440]) {
       expect(await page.locator('meta[name="description"]').getAttribute('content')).toBeTruthy();
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       for(const link of await page.locator('a.button.primary').all()) await expect(link).toHaveAttribute('href','/book-a-consultation');
+      if(route==='/') {
+        await expect(page.getByLabel('The TTP process',{exact:true})).toHaveCount(0);
+        await expect(page.locator('.hero').getByRole('link',{name:'Book a Consultation'})).toBeVisible();
+      }
       if(route==='/services') {
         await expect(page.locator('.service-card')).toHaveCount(6);
         await expect(page.getByText('A Trusted Partner for Measurable, Lasting Results')).toHaveCount(0);
@@ -174,12 +178,12 @@ test('Keyboard, reduced motion, and direct 404',async({page})=>{
   await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  await expect(page.locator('.path-draw')).toHaveCSS('animation-name','none');
-  await expect(page.locator('.hero .button')).toBeVisible();
+  await page.locator('.hero').getByRole('link',{name:'Book a Consultation'}).click();
+  await expect(page).toHaveURL(/\/book-a-consultation\/?$/);
+  const bookingStep=page.locator('.step-body');
+  await expect(bookingStep).toHaveCSS('animation-name','none');
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await expect(page.locator('.path-draw')).toHaveCSS('animation-name','draw');
-  await expect(page.locator('.hero .button')).toBeVisible();
-  await page.goto('/book-a-consultation');
+  await expect(bookingStep).toHaveCSS('animation-name','booking-step-in');
   await page.getByRole('radio',{name:goals[0].name}).focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowDown');
