@@ -1,9 +1,9 @@
 // Developer-owned mappings. Edit the JSON files, not this module.
-import home from './home.json';
-import about from './about.json';
-import serviceCopy from './services.json';
-import business from './business.json';
-import images from './images.json';
+import home from './home.json' with { type: "json" };
+import about from './about.json' with { type: "json" };
+import serviceCopy from './services.json' with { type: "json" };
+import business from './business.json' with { type: "json" };
+import images from './images.json' with { type: "json" };
 
 export {home,business};
 export const bookUrl = '/book-a-consultation';
