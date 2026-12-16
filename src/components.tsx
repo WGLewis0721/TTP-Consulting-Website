@@ -95,11 +95,10 @@ export function Pathway() {
     <ol aria-label="The TTP process"><li>Vision</li><li>Strategy</li><li>Execution</li></ol>
   </div>;
 }
-export function Workspace({priority=false}:{priority?:boolean}) {
-  const {hero}=site.images;
-  return <img className="workspace-photo" src={sitePath(hero.src)} alt={hero.alt} width={hero.width} height={hero.height} fetchPriority={priority?'high':'auto'} />;
+export function Workspace({priority=false, image=site.images.hero}:{priority?:boolean;image?:typeof site.images.hero}) {
+  return <img className="workspace-photo" src={sitePath(image.src)} alt={image.alt} width={image.width} height={image.height} fetchPriority={priority?'high':'auto'} />;
 }
-export function CurvedWorkspace() {
+export function CurvedWorkspace({image=site.images.hero}:{image?:typeof site.images.hero}) {
   return <div className="concept-media">
     <svg className="hero-clip-defs" aria-hidden="true" width="0" height="0">
       <defs>
@@ -111,7 +110,7 @@ export function CurvedWorkspace() {
         </clipPath>
       </defs>
     </svg>
-    <Workspace priority/>
+    <Workspace priority image={image}/>
   </div>;
 }
 export function Portrait({loading='eager'}:{loading?:'eager'|'lazy'}) {

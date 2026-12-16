@@ -31,7 +31,7 @@ function Services() {
   return <>
     <section className="service-hero concept-hero"><div className="wrap detail-hero">
       <div className="hero-copy"><span className="eyebrow">Services</span><h1>End-to-end support for high-impact initiatives.</h1><p>{site.problem}</p><BookingLink/></div>
-      <CurvedWorkspace/>
+      <CurvedWorkspace image={site.images.servicesHero}/>
     </div></section>
     <section className="section wrap service-directory" aria-labelledby="service-directory-title"><h2 id="service-directory-title" className="sr-only">Six ways we can support your team</h2><ServicesGrid/></section>
   </>;
