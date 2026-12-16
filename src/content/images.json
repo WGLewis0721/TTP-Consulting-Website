@@ -22,5 +22,11 @@
     "width": 914,
     "height": 1106,
     "alt": "Brittany Lee"
+  },
+  "servicesHero": {
+    "src": "/images/client-editable/services-book-stack.webp",
+    "width": 1440,
+    "height": 810,
+    "alt": "A stack of navy, cream, plum and gold clothbound books with a brass pen on a sunlit office desk"
   }
 }
