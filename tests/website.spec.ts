@@ -35,7 +35,10 @@ for(const width of [390,768,1024,1440]) {
       expect(await page.locator('meta[name="description"]').getAttribute('content')).toBeTruthy();
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       for(const link of await page.locator('a.button.primary').all()) await expect(link).toHaveAttribute('href','/book-a-consultation');
+      if(route==='/') await expect(page.locator('.concept-media img')).toHaveAttribute('src',site.images.hero.src);
       if(route==='/services') {
+        await expect(page.locator('.concept-media img')).toHaveAttribute('src',site.images.servicesHero.src);
+        await expect(page.locator('.concept-media img')).toHaveAttribute('alt',site.images.servicesHero.alt);
         await expect(page.locator('.service-card')).toHaveCount(6);
         await expect(page.getByText('A Trusted Partner for Measurable, Lasting Results')).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'Footer navigation'}).getByRole('link')).toHaveText(['Privacy']);

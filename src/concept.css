@@ -183,3 +183,6 @@ a.button.primary:hover{background:#edb64f}
 }
 
 .footer-contact{display:flex;flex-direction:column;gap:.35rem;min-width:0;overflow-wrap:anywhere}.footer-contact p{margin:0}
+
+/* Keep the book stack in view inside the existing Services hero curve. */
+.service-hero .concept-media img{object-position:right 68%}
